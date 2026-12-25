@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "boxes": 1,
+    "width_degrees": 340.0,
+    "crosses_dateline": false,
+    "area_km2": 41985439.00051651
+  },
+  "details": {
+    "query_boxes": [
+      [
+        -170.0,
+        -5.0,
+        170.0,
+        5.0
+      ]
+    ]
+  }
+}
