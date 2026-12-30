@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Split WGS84 longitude/latitude bounding boxes for spatial queries."""
 
 from __future__ import annotations
 
@@ -51,7 +51,45 @@ PROJECT = "DatelineBoxForge"
 TAGLINE = "Split WGS84 longitude/latitude bounding boxes for spatial queries."
 
 
+def _area(width, south, north):
+    return (
+        6371.0088**2
+        * math.radians(width)
+        * (math.sin(math.radians(north)) - math.sin(math.radians(south)))
+    )
+
+
+def _query_plan(boxes, limit):
+    """Split each non-wrapping interval in longitude, sharing exact boundaries."""
+    if limit <= 0:
+        raise ValueError("max_query_area_km2 must be positive")
+    plan = []
+    areas = []
+    for west, south, east, north in boxes:
+        ratio = _area(east - west, south, north) / limit
+        if ratio > 10000:
+            raise ValueError("query plan exceeds 10000 boxes")
+        count = max(1, math.ceil(ratio))
+        while len(plan) + count <= 10000:
+            edges = [west + (east - west) * (i / count) for i in range(count)] + [east]
+            widths = [b - a for a, b in zip(edges, edges[1:], strict=False)]
+            if min(widths) <= 0:
+                raise ValueError("query interval below longitude precision")
+            pieces = [_area(width, south, north) for width in widths]
+            if max(pieces) <= limit:
+                plan.extend([edges[i], south, edges[i + 1], north] for i in range(count))
+                areas.extend(pieces)
+                break
+            # A rounded boundary can put one piece just over an exact limit.
+            count += 1
+        else:
+            raise ValueError("query plan exceeds 10000 boxes")
+    return plan, areas
+
+
 def analyze(data, base_dir):
+    if not isinstance(data["bbox"], list) or len(data["bbox"]) != 4:
+        raise ValueError("bbox must contain west, south, east, north")
     w, s, e, n = map(num, data["bbox"])
     cap = num(data["max_area_km2"])
     if not (-180 <= w <= 180 and -180 <= e <= 180 and -90 <= s <= n <= 90 and cap >= 0):
@@ -60,13 +98,16 @@ def analyze(data, base_dir):
     boxes = [[w, s, 180.0, n], [-180.0, s, e, n]] if cross else [[w, s, e, n]]
     boxes = [b for b in boxes if b[2] > b[0]]
     width = sum(b[2] - b[0] for b in boxes)
-    area = (
-        6371.0088**2 * math.radians(width) * (math.sin(math.radians(n)) - math.sin(math.radians(s)))
-    )
+    area = _area(width, s, n)
+    details = {}
+    if "max_query_area_km2" in data:
+        boxes, areas = _query_plan(boxes, num(data["max_query_area_km2"]))
+        details["query_areas_km2"] = areas
+    details["query_boxes"] = boxes
     return report(
         area <= cap,
         {"boxes": len(boxes), "width_degrees": width, "crosses_dateline": cross, "area_km2": area},
-        {"query_boxes": boxes},
+        details,
     )
 
 
@@ -86,7 +127,7 @@ def main(argv=None):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, OverflowError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

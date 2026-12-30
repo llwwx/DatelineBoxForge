@@ -12,6 +12,29 @@
 
 </div>
 
+## One minute · Fit an API limit on both sides of the dateline
+
+A query from 170°E to 170°W spans 20°. Set `max_query_area_km2: 700000` to turn two dateline-safe boxes into four requests with shared edges.
+
+Run from the checkout with Python 3.11+. No install needed.
+
+```bash
+python datelineboxforge.py examples/query_budget.json --json
+```
+
+[Input](examples/query_budget.json) · [Full report](examples/query_budget.report.json) · Exit `0` · `details.query_boxes`
+
+```json
+[
+  [170.0, -5.0, 175.0, 5.0],
+  [175.0, -5.0, 180.0, 5.0],
+  [-180.0, -5.0, -175.0, 5.0],
+  [-175.0, -5.0, -170.0, 5.0]
+]
+```
+
+Each request stays within the positive per-query cap. `details.query_areas_km2` aligns with `query_boxes`. The total-area policy `max_area_km2` still applies to the original footprint. Longitude strips preserve latitude limits. Plans over 10000 boxes or below representable longitude resolution are rejected. Areas use the same spherical approximation throughout.
+
 ## Why DatelineBoxForge?
 
 - A narrow box spans the dateline.

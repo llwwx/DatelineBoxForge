@@ -12,6 +12,29 @@
 
 </div>
 
+## 一分钟上手 · 日期变更线两侧分别满足接口配额
+
+从东经 170° 到西经 170° 的查询跨越 20°。设置 `max_query_area_km2: 700000`，跨线拆分后的两个查询框进一步变为四个共享边界的请求。
+
+在仓库根目录使用 Python 3.11+，无需安装。
+
+```bash
+python datelineboxforge.py examples/query_budget.json --json
+```
+
+[完整输入](examples/query_budget.json) · [完整报告](examples/query_budget.report.json) · 退出码 `0` · `details.query_boxes`
+
+```json
+[
+  [170.0, -5.0, 175.0, 5.0],
+  [175.0, -5.0, 180.0, 5.0],
+  [-180.0, -5.0, -175.0, 5.0],
+  [-175.0, -5.0, -170.0, 5.0]
+]
+```
+
+每个请求都须满足正数单次配额。`details.query_areas_km2` 与 `query_boxes` 一一对应。总面积门槛 `max_area_km2` 仍按原始范围判断。经度分条不改变纬度边界。超过 10000 个查询框或经度精度不足时拒绝生成计划。全部面积沿用同一球面近似。
+
 ## 为什么用 DatelineBoxForge
 
 - 小范围跨越日期变更线。
