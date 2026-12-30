@@ -63,7 +63,7 @@ datelineboxforge examples/flagged.json
 
 ## 工作原理
 
-bbox 顺序为西、南、东、北，单位为度。按经度方向拆分跨线范围，球面近似面积与非负 max_area_km2 比较。端点相同表示零宽，[-180,180] 覆盖全球经度。
+按 [RFC 7946](https://www.rfc-editor.org/rfc/rfc7946.html) 第 5.2 节，东界经度小于西界经度表示跨越反子午线。在 ±180° 拆分区间并略去零宽片段。经度端点相同表示零宽，西界 −180°、东界 180° 表示覆盖全部经度。
 
 ## 集成示例
 
@@ -106,7 +106,7 @@ datelineboxforge examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`bbox` 按 `[west, south, east, north]` 的顺序给出，单位为度。经度必须位于 [−180, 180]，纬度须满足 `−90 ≤ south ≤ north ≤ 90`。用非负的 `max_area_km2` 限制整个矩形的面积。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -142,7 +142,7 @@ datelineboxforge [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-结果不适合椭球精测。
+面积按半径 6,371.0088 千米的球面近似计算经纬度矩形。椭球精测或任意多边形面积计算需另用相应方法。
 
 ## 开发验证
 

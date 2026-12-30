@@ -63,7 +63,7 @@ datelineboxforge examples/flagged.json
 
 ## How it works
 
-Implement east-less-than-west antimeridian bounds, return non-wrapping boxes and rectangular spherical area. Reference RFC 7946 https://www.rfc-editor.org/rfc/rfc7946.html section 5.2.
+Following [RFC 7946](https://www.rfc-editor.org/rfc/rfc7946.html) section 5.2, an eastern longitude smaller than the western one signals an antimeridian crossing. Split the interval at ±180° and omit zero-width pieces. Equal endpoints have zero width, while west −180° and east 180° span all longitudes.
 
 ## Integration
 
@@ -106,7 +106,7 @@ datelineboxforge examples/clean.json --json > report.json
 
 ## Input and output
 
-bbox [west,south,east,north] in degrees, max_area_km2 >=0. Explicit 180/-180 endpoints.
+Provide `bbox` as `[west, south, east, north]` in degrees. Longitudes must lie in [−180, 180] and latitudes must satisfy `−90 ≤ south ≤ north ≤ 90`. Set a nonnegative `max_area_km2` for the whole rectangle.
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 
@@ -142,7 +142,7 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-Spherical approximation (radius 6371.0088 km), not ellipsoidal geodesic or polygon area. Equal endpoints interpreted zero width, [-180,180] global width.
+Areas approximate a longitude–latitude rectangle on a sphere of radius 6,371.0088 km. Use a separate method for ellipsoidal geodesy or arbitrary polygon areas.
 
 ## Development
 
