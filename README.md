@@ -142,7 +142,7 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-Areas approximate a longitude–latitude rectangle on a sphere of radius 6,371.0088 km. Use a separate method for ellipsoidal geodesy or arbitrary polygon areas.
+Areas approximate a longitude–latitude rectangle on a sphere of radius 6,371.0088 km. A half-angle formula keeps narrow polar caps measurable. From 89.9999995°N to the North Pole, the full 360° cap covers about 9.71 × 10⁻⁹ km² and requires ten requests at 10⁻⁹ km² each. Use a separate method for ellipsoidal geodesy or arbitrary polygon areas.
 
 ## Development
 

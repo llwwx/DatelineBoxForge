@@ -52,11 +52,12 @@ TAGLINE = "Split WGS84 longitude/latitude bounding boxes for spatial queries."
 
 
 def _area(width, south, north):
-    return (
-        6371.0088**2
-        * math.radians(width)
-        * (math.sin(math.radians(north)) - math.sin(math.radians(south)))
-    )
+    # sin(north) - sin(south) loses thin polar bands to cancellation.
+    # Measure the midpoint from the closer pole before averaging.
+    pole = 90.0 if south + north >= 0 else -90.0
+    colatitude = (abs(pole - south) + abs(pole - north)) / 2
+    band = 2 * math.sin(math.radians((north - south) / 2)) * math.sin(math.radians(colatitude))
+    return 6371.0088**2 * math.radians(width) * band
 
 
 def _query_plan(boxes, limit):
@@ -66,16 +67,24 @@ def _query_plan(boxes, limit):
     plan = []
     areas = []
     for west, south, east, north in boxes:
-        ratio = _area(east - west, south, north) / limit
-        if ratio > 10000:
+        area = _area(east - west, south, north)
+        ratio = area / limit
+        if not math.isfinite(ratio):
             raise ValueError("query plan exceeds 10000 boxes")
-        count = max(1, math.ceil(ratio))
+        # Check the quotient directly so area / (area / n) rounding up
+        # by one floating-point step does not force an extra request.
+        count = max(1, math.floor(ratio))
+        if area / count > limit:
+            count += 1
         while len(plan) + count <= 10000:
-            edges = [west + (east - west) * (i / count) for i in range(count)] + [east]
+            edges = [west + (east - west) * i / count for i in range(count)] + [east]
             widths = [b - a for a, b in zip(edges, edges[1:], strict=False)]
             if min(widths) <= 0:
                 raise ValueError("query interval below longitude precision")
-            pieces = [_area(width, south, north) for width in widths]
+            if min(widths) == max(widths):
+                pieces = [area / count] * count
+            else:
+                pieces = [_area(width, south, north) for width in widths]
             if max(pieces) <= limit:
                 plan.extend([edges[i], south, edges[i + 1], north] for i in range(count))
                 areas.extend(pieces)
