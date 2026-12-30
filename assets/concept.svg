@@ -1,36 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="en">
-<title>DatelineBoxForge · A narrow box spans the dateline.</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">A narrow box spans the dateline.</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">Compare the same report fields across the two example files.</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">PASS</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">width_degrees</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">20.0</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="191" width="23.294" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">boxes</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
-<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="240" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">crosses_dateline</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">true</text>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">REVIEW</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">width_degrees</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">340.0</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">boxes</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="240" width="198.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">crosses_dateline</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">false</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="346" viewBox="0 0 960 346" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">Four adjacent strips across ±180°</title>
+<desc id="desc">The middle edge changes from +180° to −180°. Both coordinates mark the same meridian. Each 5° strip stays below 700000 km².</desc>
+<rect x="0" y="0" width="960" height="346" rx="0" fill="#f7f4e9"/>
+<text x="44" y="53" font-size="29" fill="#102f37" font-weight="700">Four adjacent requests. One footprint.</text>
+<text x="915" y="51" font-size="17" fill="#106474" font-weight="600" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="1.4">WGS84</text>
+<path d="M44 73L916 73" fill="none" stroke="#102f37" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.35"/>
+<path d="M89 110L89 250" fill="none" stroke="#106474" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M138 110L138 250" fill="none" stroke="#106474" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M187 110L187 250" fill="none" stroke="#106474" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M236 110L236 250" fill="none" stroke="#106474" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M285 110L285 250" fill="none" stroke="#106474" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M334 110L334 250" fill="none" stroke="#106474" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M383 110L383 250" fill="none" stroke="#106474" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M432 110L432 250" fill="none" stroke="#106474" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M481 110L481 250" fill="none" stroke="#106474" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M530 110L530 250" fill="none" stroke="#106474" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M579 110L579 250" fill="none" stroke="#106474" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M628 110L628 250" fill="none" stroke="#106474" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M677 110L677 250" fill="none" stroke="#106474" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M726 110L726 250" fill="none" stroke="#106474" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M775 110L775 250" fill="none" stroke="#106474" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M824 110L824 250" fill="none" stroke="#106474" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M873 110L873 250" fill="none" stroke="#106474" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M89 110L873 110" fill="none" stroke="#106474" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M89 145L873 145" fill="none" stroke="#106474" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M89 180L873 180" fill="none" stroke="#106474" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M89 215L873 215" fill="none" stroke="#106474" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<path d="M89 250L873 250" fill="none" stroke="#106474" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.19"/>
+<defs><pattern id="seaHatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" fill="none" stroke="#102f37" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="0.2"/>
+</pattern></defs>
+<rect x="89" y="132" width="196" height="95" rx="0" fill="#a9e9d6" opacity="0.94"/>
+<rect x="89" y="132" width="196" height="95" rx="0" fill="none"/>
+<text x="187" y="194" font-size="40" fill="#102f37" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">01</text>
+<rect x="285" y="132" width="196" height="95" rx="0" fill="#c3f692" opacity="0.94"/>
+<rect x="285" y="132" width="196" height="95" rx="0" fill="url(#seaHatch)"/>
+<text x="383" y="194" font-size="40" fill="#102f37" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">02</text>
+<rect x="481" y="132" width="196" height="95" rx="0" fill="#ff8861" opacity="0.94"/>
+<rect x="481" y="132" width="196" height="95" rx="0" fill="none"/>
+<text x="579" y="194" font-size="40" fill="#102f37" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">03</text>
+<rect x="677" y="132" width="196" height="95" rx="0" fill="#ffc6ac" opacity="0.94"/>
+<rect x="677" y="132" width="196" height="95" rx="0" fill="url(#seaHatch)"/>
+<text x="775" y="194" font-size="40" fill="#102f37" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">04</text>
+<rect x="89" y="132" width="784" height="95" rx="0" fill="none" stroke="#102f37" stroke-width="2"/>
+<path d="M89 125L89 236" fill="none" stroke="#106474" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="89" y="265" font-size="18" fill="#102f37" font-weight="600" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">170°E</text>
+<path d="M285 125L285 236" fill="none" stroke="#106474" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="285" y="265" font-size="18" fill="#102f37" font-weight="600" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">175°E</text>
+<path d="M481 125L481 236" fill="none" stroke="#102f37" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="481" y="265" font-size="18" fill="#102f37" font-weight="600" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">±180°</text>
+<path d="M677 125L677 236" fill="none" stroke="#106474" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="677" y="265" font-size="18" fill="#102f37" font-weight="600" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">175°W</text>
+<path d="M873 125L873 236" fill="none" stroke="#106474" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="873" y="265" font-size="18" fill="#102f37" font-weight="600" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">170°W</text>
+<text x="75" y="140" font-size="16" fill="#106474" font-weight="600" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">5°N</text>
+<text x="75" y="233" font-size="16" fill="#106474" font-weight="600" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">5°S</text>
+<text x="481" y="106" font-size="17" fill="#106474" font-weight="600" text-anchor="middle">Dateline</text>
+<path d="M481 113L481 128" fill="none" stroke="#102f37" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M44 286L916 286" fill="none" stroke="#102f37" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<text x="44" y="323" font-size="19" fill="#102f37" font-weight="600">Area per request</text>
+<text x="916" y="324" font-size="20" fill="#106474" font-weight="600" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">617432.926478184 km²   ≤   700000 km²</text>
 </svg>

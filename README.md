@@ -1,10 +1,8 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="DatelineBoxForge · Split WGS84 longitude/latitude bounding boxes for spatial queries." width="100%">
+<img src="assets/banner.svg" alt="DatelineBoxForge · Four adjacent strips across ±180°" width="100%">
 
-**Split WGS84 longitude/latitude bounding boxes for spatial queries.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+**Split WGS84 boxes at the dateline and fit each request under an area cap without losing the total-area check.**
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/DatelineBoxForge/actions/workflows/ci.yml)
 
@@ -12,9 +10,11 @@
 
 </div>
 
+Your API takes one west-to-east box per request. For a swath from **170°E to 170°W**, sorting the two longitudes would cover **340°**. Keep them in order to query the intended **20°**.
+
 ## One minute · Fit an API limit on both sides of the dateline
 
-A query from 170°E to 170°W spans 20°. Set `max_query_area_km2: 700000` to turn two dateline-safe boxes into four requests with shared edges.
+Pass `[170, -5, -170, 5]` with `max_query_area_km2: 700000`. Two halves at the dateline become **four requests**.
 
 Run from the checkout with Python 3.11+. No install needed.
 
@@ -35,13 +35,17 @@ python datelineboxforge.py examples/query_budget.json --json
 
 Each request stays within the positive per-query cap. `details.query_areas_km2` aligns with `query_boxes`. The total-area policy `max_area_km2` still applies to the original footprint. Longitude strips preserve latitude limits. Plans over 10000 boxes or below representable longitude resolution are rejected. Areas use the same spherical approximation throughout.
 
+<img src="assets/demo.svg" alt="query_budget.json · DatelineBoxForge terminal output and exit 0" width="100%">
+
 ## Why DatelineBoxForge?
 
 - A narrow box spans the dateline.
 - Sorting longitudes selects the long arc.
 - A query area exceeds its budget.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · width_degrees" width="100%">
+<img src="assets/concept.svg" alt="Four adjacent strips across ±180°" width="100%">
+
+The middle edge changes from +180° to −180°. Both coordinates mark the same meridian. Each 5° strip stays below 700000 km².
 
 ## Quick start
 
@@ -58,8 +62,6 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 ```bash
 datelineboxforge examples/flagged.json
 ```
-
-<img src="assets/demo.svg" alt="DatelineBoxForge terminal output for both fixtures, exit codes 0 and 1" width="100%">
 
 ## How it works
 
@@ -145,6 +147,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 Areas approximate a longitude–latitude rectangle on a sphere of radius 6,371.0088 km. A half-angle formula keeps narrow polar caps measurable. From 89.9999995°N to the North Pole, the full 360° cap covers about 9.71 × 10⁻⁹ km² and requires ten requests at 10⁻⁹ km² each. Use a separate method for ellipsoidal geodesy or arbitrary polygon areas.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 
